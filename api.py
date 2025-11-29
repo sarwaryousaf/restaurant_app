@@ -1,5 +1,4 @@
 from fastapi import FastAPI, HTTPException
-from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -21,13 +20,18 @@ app.add_middleware(
     allow_headers=["*"],  # Allows all headers
 )
 
-# Mount static files
-app.mount("/static", StaticFiles(directory="."), name="static")
+# Serve static files directly
+@app.get("/static/charts.js")
+def get_charts_js():
+    file_path = os.path.join(os.path.dirname(__file__), "charts.js")
+    return FileResponse(file_path, media_type="application/javascript")
 
 @app.get("/dashboard", response_class=HTMLResponse)
 def read_dashboard():
-    with open("dashboard.html", "r") as f:
+    file_path = os.path.join(os.path.dirname(__file__), "dashboard.html")
+    with open(file_path, "r", encoding="utf-8") as f:
         return f.read()
+
 
 # Load menu from existing file
 try:
