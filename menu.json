@@ -1,0 +1,22 @@
+{
+  "burger": {
+    "name": "Classic Burger",
+    "price": 1000,
+    "description": "Beef patty, lettuce, tomato, secret sauce"
+  },
+  "pizza": {
+    "name": "Cheese Pizza",
+    "price": 1200,
+    "description": "Mozzarella cheese, tomato sauce, basil"
+  },
+  "salad": {
+    "name": "Caesar Salad",
+    "price": 200,
+    "description": "Romaine lettuce, croutons, parmesan, caesar dressing"
+  },
+  "soda": {
+    "name": "Soda",
+    "price": 250,
+    "description": "Coke, Pepsi, or Sprite"
+  }
+}
