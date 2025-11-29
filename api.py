@@ -20,7 +20,7 @@ app.add_middleware(
     allow_headers=["*"],  # Allows all headers
 )
 
-# Serve static files directly
+# Serve static files directly (Vercel serverless compatible)
 @app.get("/static/charts.js")
 def get_charts_js():
     file_path = os.path.join(os.path.dirname(__file__), "charts.js")
